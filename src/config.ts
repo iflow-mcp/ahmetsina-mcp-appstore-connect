@@ -7,6 +7,12 @@ export interface AppStoreConnectConfig {
 }
 
 function getPrivateKey(): string {
+  // Check for test mode first
+  if (process.env.MCP_TEST_MODE === "true") {
+    // Return a test private key for testing purposes
+    return "-----BEGIN PRIVATE KEY-----\ntest-key-for-testing-purposes-only\n-----END PRIVATE KEY-----";
+  }
+
   // First, check for direct private key content
   if (process.env.APP_STORE_PRIVATE_KEY) {
     return process.env.APP_STORE_PRIVATE_KEY.replace(/\\n/g, "\n");
@@ -24,6 +30,15 @@ function getPrivateKey(): string {
 }
 
 export function getConfig(): AppStoreConnectConfig {
+  // Check for test mode first
+  if (process.env.MCP_TEST_MODE === "true") {
+    return {
+      issuerId: "test-issuer-id",
+      keyId: "test-key-id",
+      privateKey: "-----BEGIN PRIVATE KEY-----\ntest-key-for-testing-purposes-only\n-----END PRIVATE KEY-----",
+    };
+  }
+
   const issuerId = process.env.APP_STORE_ISSUER_ID;
   const keyId = process.env.APP_STORE_KEY_ID;
 
